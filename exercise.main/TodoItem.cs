@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.VisualBasic;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -9,25 +10,57 @@ namespace exercise.main
     public class TodoItem
     {
 
-        public string title;
-        public string detail;
-        public string status;
+        private string title;
+        private string detail;
+        public string status { get; protected set; }
+        private readonly DateTime creationDateTime;
 
-        public TodoItem(String title, String detail, String status)
+        public TodoItem(String title, String detail, DateTime creationDateTime)
         {
             this.title = title;
             this.detail = detail;
-            this.status = status;
+            this.status = "incomplete";
+            this.creationDateTime = creationDateTime;
         }
 
-        public void setStatus(String status)
+        public string toComplete()
         {
-            this.status = status;
+            return this.status = "complete";
         }
 
-        public String getStatus()
+        public string toIncomplete()
         {
-            return this.status;
+            return this.status = "incomplete";
         }
+
+        public bool isComplete()
+        {
+            if (this.status == "complete")
+            { return true; }
+            else
+            {
+                return false;
+            }
+        }
+
+        public string DateAndTime
+        {
+            get { return creationDateTime.ToString("yyyy-MM-dd HH:mm:ss"); }
+        }
+
+  
+
+        public string getTitle()
+        {
+            return this.title;
+        }
+
+      
+
+        public string getDetail()
+        {
+            return this.detail;
+        }
+
     }
 }
