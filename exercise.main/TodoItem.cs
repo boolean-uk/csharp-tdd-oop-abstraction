@@ -9,25 +9,22 @@ namespace exercise.main
     public class TodoItem
     {
 
-        public string title;
-        public string detail;
-        public string status;
+        private readonly DateTime _createdAT;
+        private string _title;
+        private string _detail;
+        private string _status;
 
-        public TodoItem(String title, String detail, String status)
+        public TodoItem(string title, string detail, string status)
         {
-            this.title = title;
-            this.detail = detail;
-            this.status = status;
+            _createdAT = DateTime.Now;
+            _title = title;
+            _detail = detail;
+            _status = status;
         }
 
-        public void setStatus(String status)
-        {
-            this.status = status;
-        }
-
-        public String getStatus()
-        {
-            return this.status;
-        }
+        public string Title { get; set; }
+        public string Detail { get; set; }
+        public string Status { get; set; }
+        public DateTime CreatedAt => _createdAT;
     }
 }
